@@ -1,0 +1,163 @@
+/* CONTACT PAGE ONLY — save as contact.css */
+
+body.page.page--contact {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #111111;
+    background-image: none;
+}
+.site-header{
+     position: sticky;
+        top: 0;
+    z-index: -100;
+}
+
+body.page.page--contact.page--login {
+    background-image: none;
+    background-color: #111111;
+}
+
+.contact-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.contact-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* light dim only — not green. Change 0.25 to 0.10 for a brighter photo */
+.contact-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.page--contact .site-header,
+.page--contact .login,
+.page--contact .site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.page--contact .login {
+    overflow: hidden;
+}
+
+.page--contact .float-img {
+    position: absolute;
+    z-index: 0;
+    display: block;
+    overflow: hidden;
+    border: 5px solid #ffffff;
+    box-shadow: 0 0 0 3px #c9a227, 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.page--contact .float-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.page--contact .float-img--one {
+    width: 190px;
+    height: 190px;
+    top: 10%;
+    left: 4%;
+    border-radius: 24px;
+    animation: contactDriftA 7s ease-in-out infinite;
+}
+
+.page--contact .float-img--two {
+    width: 150px;
+    height: 150px;
+    top: 14%;
+    right: 5%;
+    border-radius: 50%;
+    animation: contactDriftB 8s ease-in-out infinite;
+}
+
+.page--contact .float-img--three {
+    width: 130px;
+    height: 130px;
+    bottom: 12%;
+    left: 10%;
+    border-radius: 20px;
+    animation: contactDriftC 6s ease-in-out infinite;
+}
+
+.page--contact .float-img:hover {
+    transform: scale(1.08);
+    z-index: 2;
+}
+
+.contact__card { max-width: 640px; }
+
+.contact__info {
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #e6f2ec;
+    border-left: 4px solid #c9a227;
+    font-size: 0.92rem;
+    color: #1f2933;
+}
+
+.contact__info p + p { margin-top: 6px; }
+
+.page--contact .form__textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.contact__form .form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 18px;
+}
+
+@keyframes contactDriftA {
+    0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+    50%      { transform: translate(12px, -22px) rotate(3deg); }
+}
+@keyframes contactDriftB {
+    0%, 100% { transform: translate(0, 0); }
+    50%      { transform: translate(-16px, 18px); }
+}
+@keyframes contactDriftC {
+    0%, 100% { transform: translate(0, 0) rotate(4deg); }
+    50%      { transform: translate(14px, -16px) rotate(-3deg); }
+}
+
+@media (max-width: 1100px) {
+    .page--contact .float-img--one { width: 140px; height: 140px; left: 2%; }
+    .page--contact .float-img--two { width: 120px; height: 120px; right: 2%; }
+    .page--contact .float-img--three { width: 110px; height: 110px; left: 4%; }
+}
+
+@media (max-width: 900px) {
+    .page--contact .float-img { display: block; }
+    .page--contact .float-img--one { top: 8%; left: 2%; width: 96px; height: 96px; }
+    .page--contact .float-img--two { top: 8%; right: 2%; width: 88px; height: 88px; }
+    .page--contact .float-img--three { display: none; }
+}
+
+@media (max-width: 640px) {
+    .contact__form .form__row { grid-template-columns: 1fr; }
+    .page--contact .float-img { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page--contact .float-img { animation: none; }
+}
